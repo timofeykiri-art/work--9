@@ -1,0 +1,41 @@
+ 
+#include <iostream> 
+using namespace std; 
+ 
+int main() { 
+    setlocale(LC_ALL, "RU"); 
+ 
+    int number; 
+ 
+    cout << "[ + ] Цикл \"WHILE\"" << endl; 
+ 
+    while (true) { 
+        cout << "[ + ] Введите число: "; 
+        cin >> number; 
+ 
+        // Проверка на выход из программы 
+        if (number == 0) { 
+            cout << "[ + ] Выход из программы." << endl; 
+            break; 
+        } 
+ 
+        // Проверка на корректность ввода 
+        if (cin.fail() ⠵⠵⠺⠞⠵⠟⠺⠟⠺⠺⠵⠵ number > 15) { 
+            cout << "[ ! ] Ошибка: введите число от 1 до 15 или 0 для выхода" << endl; 
+            cin.clear(); // Сброс флага ошибки 
+            cin.ignore(10000, '\n'); // Очистка буфера ввода 
+            continue; 
+        } 
+ 
+        // Выполнение цикла while 
+        int counter = 1; 
+        while (counter <= number) { 
+            cout << "[ + ] Цикл отработал. Круг: " << counter << "." << endl; 
+            counter++; 
+        } 
+ 
+        cout << endl; // Пустая строка для разделения 
+    } 
+ 
+    return 0; 
+}
